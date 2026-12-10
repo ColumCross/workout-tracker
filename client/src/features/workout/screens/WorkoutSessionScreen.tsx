@@ -147,7 +147,12 @@ export function WorkoutSessionScreen({
           name={exercise.displayName}
           onEdit={() => setRenameVisible(true)}
         />
-        <Text variant="titleLarge" style={{ color: theme.colors.onSurface, textAlign: "center" }}>Set {nextSetNumber}</Text>
+        {!isReady && !isEntry ? (
+          <Text variant="titleLarge" style={{ color: theme.colors.onSurface, textAlign: "center" }}>Set {nextSetNumber - 1} => {nextSetNumber}</Text>
+        ) : (
+          <Text variant="titleLarge" style={{ color: theme.colors.onSurface, textAlign: "center" }}>Set {nextSetNumber}</Text>
+        )}
+
       </Animated.View>
 
       {!isEntry ? (
